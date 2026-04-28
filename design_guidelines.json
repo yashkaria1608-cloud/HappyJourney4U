@@ -1,0 +1,183 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 1 (Organic & Earthy) + Glassmorphism Premium",
+  "typography": {
+    "font_family": {
+      "heading": "Playfair Display",
+      "body": "Outfit"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl+ tracking-tight leading-none",
+      "h2": "text-4xl sm:text-5xl tracking-tight leading-tight",
+      "h3": "text-2xl sm:text-3xl tracking-tight",
+      "h4": "text-xl sm:text-2xl",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm tracking-wide uppercase",
+      "label": "text-xs tracking-[0.2em] uppercase"
+    },
+    "weight": {
+      "heading": "font-bold",
+      "body": "font-normal",
+      "accent": "font-medium"
+    },
+    "instructions": "Use Playfair Display for all headings to evoke legacy and premium quality. Use Outfit for body text to maintain modern readability. Never use Inter or generic default fonts."
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#F39200",
+      "hover": "#D98200",
+      "foreground": "#FFFFFF",
+      "description": "Sunset Orange (from logo) - used for primary CTAs and accents."
+    },
+    "secondary": {
+      "DEFAULT": "#1B4F8C",
+      "hover": "#154073",
+      "foreground": "#FFFFFF",
+      "description": "Deep Ocean Blue (from logo) - used for secondary buttons, heavy text, and deep backgrounds."
+    },
+    "accent": {
+      "DEFAULT": "#10B981",
+      "foreground": "#FFFFFF",
+      "description": "Lush Green - used for WhatsApp buttons and trust indicators."
+    },
+    "background": {
+      "DEFAULT": "#F8FAFC",
+      "alt": "#F1F5F9",
+      "description": "Base backgrounds, though most sections will use large imagery with glassmorphism overlays."
+    },
+    "surface": {
+      "glass": "bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.12)]",
+      "glass_dark": "bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.25)]",
+      "card": "bg-white/80 backdrop-blur-md border border-white/50 shadow-lg",
+      "card_hover": "hover:bg-white/95 transition-colors duration-300"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "inverse": "#FFFFFF",
+      "brand": "#1B4F8C"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-6 sm:px-8 lg:px-12",
+    "section_padding": "py-24 sm:py-32",
+    "generous_spacing": "gap-8 md:gap-12",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8",
+    "card_padding": "p-8 md:p-10",
+    "border_radius": "rounded-2xl md:rounded-3xl",
+    "instructions": "Employ generous padding (p-8 to p-12) within glass containers to prevent text collision. Use asymmetric or bento-style grids for the Services and Destinations sections."
+  },
+  "motion_and_interaction": {
+    "hover_3d_tilt": {
+      "transform": "perspective(1000px) rotateX(var(--rotate-x, 0)) rotateY(var(--rotate-y, 0)) scale(1.02)",
+      "transition": "transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "instructions": "Implement 3D tilt effects on Service and Destination cards. Track mouse position to update --rotate-x and --rotate-y CSS variables, creating a premium interactive feel."
+    },
+    "scroll_reveal": {
+      "hidden": "opacity-0 translate-y-8",
+      "visible": "opacity-100 translate-y-0 transition-all duration-700 ease-out"
+    },
+    "glass_hover": "hover:bg-white/90 hover:shadow-[0_16px_48px_rgba(0,0,0,0.15)] transition-all duration-300"
+  },
+  "components": {
+    "header": {
+      "style": "fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm transition-all duration-300",
+      "layout": "flex justify-between items-center h-20 px-6 lg:px-12",
+      "logo": "h-12 w-auto",
+      "nav": "hidden md:flex gap-8 items-center font-outfit text-slate-800 font-medium",
+      "cta": "bg-primary text-white px-6 py-2.5 rounded-full font-medium hover:bg-primary-hover transition-colors shadow-md hover:shadow-lg"
+    },
+    "hero": {
+      "style": "relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20",
+      "background": "Absolute positioning, fullscreen image carousel fading smoothly.",
+      "overlay": "bg-black/30 absolute inset-0 z-10",
+      "content_card": "relative z-20 max-w-4xl mx-auto text-center p-10 md:p-16 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl",
+      "title": "text-white drop-shadow-lg",
+      "subtitle": "text-white/90 text-lg md:text-xl mt-6 max-w-2xl mx-auto drop-shadow-md"
+    },
+    "services_grid": {
+      "style": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8",
+      "card": "relative overflow-hidden rounded-3xl bg-white/70 backdrop-blur-xl border border-white/40 shadow-lg p-8 flex flex-col items-start gap-4 cursor-pointer group",
+      "icon_wrapper": "w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary mb-2 group-hover:scale-110 transition-transform duration-300",
+      "title": "font-playfair text-2xl font-bold text-slate-900",
+      "description": "text-slate-600 line-clamp-3"
+    },
+    "destinations_carousel": {
+      "style": "w-full overflow-hidden py-10",
+      "card": "relative h-[400px] w-[300px] md:w-[350px] rounded-3xl overflow-hidden shrink-0 snap-center cursor-grab active:cursor-grabbing shadow-xl",
+      "image": "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110",
+      "overlay": "absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent",
+      "content": "absolute bottom-0 left-0 w-full p-6 text-white",
+      "title": "font-playfair text-3xl font-bold mb-2",
+      "action": "inline-flex items-center gap-2 text-sm font-medium opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+    },
+    "whatsapp_fab": {
+      "style": "fixed bottom-8 right-8 z-50 flex flex-col items-end gap-3",
+      "button": "w-16 h-16 rounded-full bg-[#25D366] text-white shadow-[0_8px_32px_rgba(37,211,102,0.4)] flex items-center justify-center hover:scale-110 transition-transform duration-300 cursor-pointer",
+      "tooltip": "bg-white rounded-xl shadow-xl border border-slate-100 p-4 mb-2 origin-bottom-right"
+    }
+  },
+  "media": {
+    "logo": [
+      {
+        "url": "https://customer-assets.emergentagent.com/job_8be32edd-d3d5-4fc7-a743-90b318c317bf/artifacts/0sqv7zpy_image.png",
+        "category": "brand_logo",
+        "description": "Happy Journey 4 U brand logo (Orange airplane, blue palm trees and wave)"
+      }
+    ],
+    "hero_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/9400914/pexels-photo-9400914.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "hero",
+        "description": "Luxury tropical resort aerial view - vibrant blue and green tones"
+      }
+    ],
+    "destinations": [
+      {
+        "url": "https://images.pexels.com/photos/31566720/pexels-photo-31566720.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_dubai",
+        "description": "Dubai Burj Khalifa skyline"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36913571/pexels-photo-36913571.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_bali",
+        "description": "Tropical pavilion with palm trees by the beach in Bali"
+      },
+      {
+        "url": "https://images.pexels.com/photos/31088465/pexels-photo-31088465.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_kashmir",
+        "description": "Serene snowy landscape of Sonamarg (Kashmir) with majestic mountains"
+      },
+      {
+        "url": "https://images.pexels.com/photos/26737102/pexels-photo-26737102.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_europe",
+        "description": "Classic urban charm of a narrow Budapest street (Europe)"
+      },
+      {
+        "url": "https://images.pexels.com/photos/28520254/pexels-photo-28520254.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_goa",
+        "description": "Beautiful sunset over the Arabian Sea at Chapora Beach (Goa)"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36393554/pexels-photo-36393554.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_manali",
+        "description": "Snowy pine trees under a bright blue sky (Manali/Himalayas representation)"
+      },
+      {
+        "url": "https://images.pexels.com/photos/32763065/pexels-photo-32763065.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "destination_thailand",
+        "description": "Phi Phi Islands turquoise waters and rocky cliffs (Thailand)"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install and configure 'framer-motion' for the 3D tilt effects on cards and scroll-reveal animations.",
+    "Use standard Google Fonts for Playfair Display (headings) and Outfit (body).",
+    "Ensure the Glassmorphism overlay for the sticky header is robust: 'bg-white/70 backdrop-blur-xl border-b border-white/40'.",
+    "Hero Section: Implement an image carousel that fades between the provided destination images (Dubai, Bali, etc.), overlaying a glassmorphic card in the center with the main copy.",
+    "For Services and Destinations, the 3D tilt can be achieved via framer-motion's useMotionValue, useSpring, and useTransform to map mouse X/Y to rotateX/rotateY.",
+    "Ensure the Google Maps iframe is embedded in the Contact section using a high-quality glassmorphic container.",
+    "WhatsApp FAB: Implement a fixed button in the bottom right corner. Clicking/hovering should reveal a tooltip or popover showing both contact numbers (+91 9753277771, +91 9753299991) and a pre-filled WhatsApp message CTA.",
+    "Do NOT use generic UI layouts; rely on asymmetric grids, generous padding, and the provided color tokens (#F39200, #1B4F8C) to match the brand logo."
+  ]
+}
