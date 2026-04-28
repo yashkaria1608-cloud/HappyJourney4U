@@ -26,15 +26,18 @@ export default function Contact() {
     e.preventDefault();
     if (!form.name || !form.phone) return;
 
-    const msg =
-      `Hello Happy Journey 4U!%0A` +
-      `My name is *${form.name}* and I'd like to plan a trip.%0A` +
-      `📞 Phone: ${form.phone}%0A` +
-      (form.destination ? `📍 Destination: ${form.destination}%0A` : "") +
-      (form.message ? `📝 Message: ${form.message}%0A` : "") +
-      `%0A(Sent via happyjourney4u.com)`;
+    const lines = [
+      `Hello Happy Journey 4U!`,
+      `My name is *${form.name}* and I'd like to plan a trip.`,
+      `📞 Phone: ${form.phone}`,
+    ];
+    if (form.destination) lines.push(`📍 Destination: ${form.destination}`);
+    if (form.message) lines.push(`📝 Message: ${form.message}`);
+    lines.push("", "(Sent via happyjourney4u.com)");
 
-    const url = `https://wa.me/${BRAND.phones[0].raw}?text=${msg}`;
+    const url = `https://wa.me/${BRAND.phones[0].raw}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
     window.open(url, "_blank", "noopener");
     setSent(true);
     setTimeout(() => setSent(false), 4500);
