@@ -9,7 +9,7 @@ export const BRAND = {
     { label: "Primary", number: "+91 9753277771", raw: "919753277771" },
     { label: "Secondary", number: "+91 9753299991", raw: "919753299991" },
   ],
-  email: "info@happyjourney4u.com",
+  email: "support@happyjourney4u.co.in",
   logoUrl:
     "https://customer-assets.emergentagent.com/job_8be32edd-d3d5-4fc7-a743-90b318c317bf/artifacts/0sqv7zpy_image.png",
   mapsEmbed:

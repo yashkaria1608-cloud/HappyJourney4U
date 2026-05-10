@@ -8,6 +8,9 @@ import {
   MessageCircle,
   Clock,
   CheckCircle2,
+  ShieldCheck,
+  Clock3,
+  Banknote,
 } from "lucide-react";
 import { BRAND } from "../data/site";
 
@@ -19,6 +22,7 @@ export default function Contact() {
     message: "",
   });
   const [sent, setSent] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
 
   const update = (k, v) => setForm((p) => ({ ...p, [k]: v }));
 
@@ -33,15 +37,19 @@ export default function Contact() {
     ];
     if (form.destination) lines.push(`📍 Destination: ${form.destination}`);
     if (form.message) lines.push(`📝 Message: ${form.message}`);
-    lines.push("", "(Sent via happyjourney4u.com)");
+    lines.push("", "(Sent via happyjourney4u.co.in)");
 
-    const url = `https://wa.me/${BRAND.phones[0].raw}?text=${encodeURIComponent(
-      lines.join("\n")
-    )}`;
-    window.open(url, "_blank", "noopener");
-    setSent(true);
-    setTimeout(() => setSent(false), 4500);
-    setForm({ name: "", phone: "", destination: "", message: "" });
+    setRedirecting(true);
+    setTimeout(() => {
+      const url = `https://wa.me/${BRAND.phones[0].raw}?text=${encodeURIComponent(
+        lines.join("\n")
+      )}`;
+      window.open(url, "_blank", "noopener");
+      setSent(true);
+      setRedirecting(false);
+      setTimeout(() => setSent(false), 4500);
+      setForm({ name: "", phone: "", destination: "", message: "" });
+    }, 800);
   };
 
   return (
@@ -83,7 +91,7 @@ export default function Contact() {
               <Field
                 id="name"
                 label="Your Name"
-                placeholder="Lucky Sharma"
+                placeholder="e.g. Sharma family, Surat"
                 value={form.name}
                 onChange={(v) => update("name", v)}
                 required
@@ -91,7 +99,7 @@ export default function Contact() {
               <Field
                 id="phone"
                 label="Phone / WhatsApp"
-                placeholder="+91 98765 43210"
+                placeholder="e.g. +91 98765 43210"
                 value={form.phone}
                 onChange={(v) => update("phone", v)}
                 type="tel"
@@ -100,7 +108,7 @@ export default function Contact() {
               <Field
                 id="destination"
                 label="Preferred Destination"
-                placeholder="Bali, Dubai, Kashmir…"
+                placeholder="e.g. Bali, Dubai, Kashmir…"
                 value={form.destination}
                 onChange={(v) => update("destination", v)}
                 className="sm:col-span-2"
@@ -119,31 +127,38 @@ export default function Contact() {
                   value={form.message}
                   onChange={(e) => update("message", e.target.value)}
                   placeholder="Travel dates, group size, budget, special requests…"
-                  className="w-full rounded-2xl bg-white/80 border border-white/60 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30 outline-none px-4 py-3 text-slate-900 placeholder-slate-400 transition-all resize-none"
+                  className="w-full rounded-2xl bg-white/80 border border-white/60 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30 outline-none px-4 py-3 text-slate-900 placeholder-slate-400 transition-all resize-none focus-visible:outline-none"
                 />
               </div>
             </div>
 
-            <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-              <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
-                By submitting, you'll be redirected to WhatsApp with a
-                pre-filled message to our team. No spam — promised.
-              </p>
+            <div className="mt-7 flex flex-col gap-4">
               <button
                 data-testid="contact-form-submit"
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-brand-orange text-white font-semibold shadow-[0_14px_40px_rgba(243,146,0,0.45)] hover:bg-brand-orangeDark hover:shadow-[0_18px_50px_rgba(243,146,0,0.55)] transition-all"
+                disabled={redirecting}
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-brand-orange text-white font-semibold shadow-[0_14px_40px_rgba(243,146,0,0.45)] hover:bg-brand-orangeDark hover:shadow-[0_18px_50px_rgba(243,146,0,0.55)] transition-all disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 w-full sm:w-auto"
               >
-                {sent ? (
+                {redirecting ? (
                   <>
-                    <CheckCircle2 className="w-5 h-5" /> Opening WhatsApp…
+                    <span className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
+                    Opening WhatsApp…
+                  </>
+                ) : sent ? (
+                  <>
+                    <CheckCircle2 className="w-5 h-5" /> Sent! Chat opened ✓
                   </>
                 ) : (
                   <>
-                    Send via WhatsApp <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4" /> Send via WhatsApp
                   </>
                 )}
               </button>
+              {/* Helper text */}
+              <p className="text-xs text-slate-500 leading-relaxed">
+                <MessageCircle className="inline w-3.5 h-3.5 mr-1 text-[#25D366]" />
+                You will be redirected to WhatsApp with a pre-filled message to our team. No spam — promised.
+              </p>
             </div>
           </motion.form>
 
@@ -175,7 +190,7 @@ export default function Contact() {
                         key={p.number}
                         href={`tel:${p.number.replace(/\s/g, "")}`}
                         data-testid={`contact-phone-${p.label.toLowerCase()}`}
-                        className="hover:text-brand-orange transition-colors"
+                        className="hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:underline"
                       >
                         {p.number}
                       </a>
@@ -186,7 +201,7 @@ export default function Contact() {
                 <InfoRow icon={Mail} label="Email">
                   <a
                     href={`mailto:${BRAND.email}`}
-                    className="hover:text-brand-orange transition-colors"
+                    className="hover:text-brand-orange transition-colors focus-visible:outline-none focus-visible:underline"
                   >
                     {BRAND.email}
                   </a>
@@ -204,17 +219,37 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="contact-whatsapp-direct"
-                className="mt-8 inline-flex items-center gap-2 w-full justify-center px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1eb858] text-white font-semibold transition-colors"
+                className="mt-8 inline-flex items-center gap-2 w-full justify-center px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1eb858] text-white font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
               >
                 <MessageCircle className="w-5 h-5" />
                 Chat on WhatsApp now
               </a>
             </div>
 
+            {/* Reassurance bullets */}
+            <div className="glass rounded-2xl p-6">
+              <p className="text-xs uppercase tracking-[0.2em] text-slate-500 font-semibold mb-4">
+                Why enquire with us?
+              </p>
+              <ul className="space-y-3">
+                {[
+                  { icon: ShieldCheck, text: "No hidden charges — ever" },
+                  { icon: Clock3, text: "Response within 2–3 hours" },
+                  { icon: Banknote, text: "Best price guarantee" },
+                  { icon: MessageCircle, text: "Direct chat with the owner" },
+                ].map(({ icon: Icon, text }) => (
+                  <li key={text} className="flex items-center gap-3 text-sm text-slate-700">
+                    <Icon className="w-4 h-4 text-brand-ocean shrink-0" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Map */}
             <div
               data-testid="contact-map"
-              className="rounded-3xl overflow-hidden shadow-xl ring-1 ring-white/40 h-64"
+              className="rounded-3xl overflow-hidden shadow-xl ring-1 ring-white/40 h-56"
             >
               <iframe
                 title="Happy Journey 4U Office"
@@ -251,7 +286,7 @@ function Field({
         className="block text-xs uppercase tracking-[0.2em] text-slate-600 font-semibold mb-2"
       >
         {label}
-        {required && <span className="text-brand-orange"> *</span>}
+        {required && <span className="text-brand-orange ml-1" aria-label="required">*</span>}
       </label>
       <input
         id={id}
@@ -261,7 +296,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
-        className="w-full rounded-2xl bg-white/80 border border-white/60 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30 outline-none px-4 py-3 text-slate-900 placeholder-slate-400 transition-all"
+        className="w-full rounded-2xl bg-white/80 border border-white/60 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30 outline-none px-4 py-3 text-slate-900 placeholder-slate-400 transition-all focus-visible:outline-none"
       />
     </div>
   );
@@ -274,7 +309,7 @@ function InfoRow({ icon: Icon, label, children }) {
         <Icon className="w-5 h-5 text-brand-orange" />
       </div>
       <div className="flex-1">
-        <div className="text-[0.7rem] uppercase tracking-[0.2em] text-white/60">
+        <div className="text-[0.7rem] uppercase tracking-[0.2em] text-white/55">
           {label}
         </div>
         <div className="mt-0.5 text-white/90 leading-relaxed">{children}</div>

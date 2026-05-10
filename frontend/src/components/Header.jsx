@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { BRAND, NAV_LINKS } from "../data/site";
 
 export default function Header() {
@@ -16,7 +16,11 @@ export default function Header() {
   const handleNav = (id) => {
     setOpen(false);
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      const headerOffset = 80;
+      const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   return (
@@ -38,7 +42,7 @@ export default function Header() {
           <button
             data-testid="header-logo-btn"
             onClick={() => handleNav("home")}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 rounded-xl"
           >
             <div className="relative h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white shadow-md ring-1 ring-orange-100 overflow-hidden">
               <img
@@ -52,7 +56,7 @@ export default function Header() {
                 Happy Journey <span className="text-brand-orange">4U</span>
               </span>
               <span className="text-[0.65rem] uppercase tracking-[0.18em] text-slate-500">
-                Est. 2017 · Burhanpur
+                Est. {BRAND.established} · Burhanpur
               </span>
             </div>
           </button>
@@ -64,34 +68,48 @@ export default function Header() {
                 key={l.id}
                 data-testid={`nav-${l.id}`}
                 onClick={() => handleNav(l.id)}
-                className="px-4 py-2 rounded-full text-[0.92rem] font-medium text-slate-700 hover:text-brand-ocean hover:bg-white/60 transition-colors"
+                className="px-4 py-2 rounded-full text-[0.92rem] font-medium text-slate-700 hover:text-brand-ocean hover:bg-white/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
               >
                 {l.label}
               </button>
             ))}
           </nav>
 
-          {/* CTA + mobile toggle */}
+          {/* CTA pair + mobile toggle */}
           <div className="flex items-center gap-2">
+            {/* WhatsApp primary CTA */}
+            <a
+              href={`https://wa.me/${BRAND.phones[0].raw}?text=${encodeURIComponent("Hi Happy Journey 4U! I'd like to plan a trip.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="header-whatsapp-btn"
+              className="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold shadow-[0_6px_20px_rgba(37,211,102,0.35)] hover:bg-[#1eb858] hover:shadow-[0_10px_28px_rgba(37,211,102,0.45)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp Us
+            </a>
+            {/* Call outline CTA */}
             <a
               href={`tel:${BRAND.phones[0].number.replace(/\s/g, "")}`}
               data-testid="header-call-btn"
-              className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium text-brand-ocean hover:bg-white/70 transition-colors"
+              className="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border-2 border-brand-ocean/30 text-brand-ocean text-sm font-semibold bg-white/50 hover:border-brand-ocean hover:bg-white/80 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ocean"
             >
               <Phone className="w-4 h-4" />
               {BRAND.phones[0].number}
             </a>
+            {/* Mobile-only contact CTA */}
             <button
               data-testid="header-contact-cta"
               onClick={() => handleNav("contact")}
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange text-white text-sm font-semibold shadow-[0_8px_24px_rgba(243,146,0,0.35)] hover:bg-brand-orangeDark hover:shadow-[0_12px_28px_rgba(243,146,0,0.45)] transition-all"
+              className="hidden sm:inline-flex md:hidden items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange text-white text-sm font-semibold shadow-[0_8px_24px_rgba(243,146,0,0.35)] hover:bg-brand-orangeDark transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
             >
               Contact Us
             </button>
+            {/* Mobile menu toggle */}
             <button
               data-testid="mobile-menu-toggle"
               onClick={() => setOpen((v) => !v)}
-              className="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-full glass"
+              className="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-full glass focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
               aria-label="Toggle menu"
             >
               {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -111,18 +129,29 @@ export default function Header() {
                   key={l.id}
                   data-testid={`mobile-nav-${l.id}`}
                   onClick={() => handleNav(l.id)}
-                  className="text-left px-4 py-3 rounded-xl text-slate-800 hover:bg-white/70 font-medium"
+                  className="text-left px-4 py-3 rounded-xl text-slate-800 hover:bg-white/70 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                 >
                   {l.label}
                 </button>
               ))}
-              <button
-                data-testid="mobile-contact-cta"
-                onClick={() => handleNav("contact")}
-                className="mt-2 px-4 py-3 rounded-xl bg-brand-orange text-white font-semibold"
-              >
-                Contact Us
-              </button>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <a
+                  href={`https://wa.me/${BRAND.phones[0].raw}?text=${encodeURIComponent("Hi Happy Journey 4U! I'd like to plan a trip.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] text-white font-semibold text-sm"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp
+                </a>
+                <button
+                  data-testid="mobile-contact-cta"
+                  onClick={() => handleNav("contact")}
+                  className="px-4 py-3 rounded-xl bg-brand-orange text-white font-semibold text-sm"
+                >
+                  Plan Trip
+                </button>
+              </div>
             </div>
           </div>
         )}

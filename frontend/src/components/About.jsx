@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Quote, Award, Heart } from "lucide-react";
+import { Quote, Award, Heart, MapPin, Calendar, Globe2 } from "lucide-react";
 import { BRAND } from "../data/site";
 
 export default function About() {
@@ -33,26 +33,26 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-transparent to-transparent" />
             </div>
 
-            {/* Floating chip — owner badge */}
+            {/* Floating chip — owner badge with FOUNDER'S NOTE label */}
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-6 -left-4 sm:-left-8 glass rounded-2xl p-5 max-w-[260px] shadow-2xl"
+              className="absolute -bottom-6 -left-4 sm:-left-8 glass rounded-2xl p-5 max-w-[270px] shadow-2xl"
             >
               <div className="flex items-center gap-3">
                 <div className="h-12 w-12 rounded-full bg-brand-orange/15 flex items-center justify-center">
                   <Heart className="w-6 h-6 text-brand-orange" />
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
-                    Founder
+                  <div className="text-[0.6rem] uppercase tracking-[0.2em] text-brand-orange font-semibold">
+                    Founder's Note
                   </div>
                   <div className="font-playfair text-lg font-bold text-slate-900">
                     {BRAND.owner}
                   </div>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-slate-700 leading-relaxed">
+              <p className="mt-3 text-sm text-slate-700 leading-relaxed italic">
                 "Every traveller deserves a story worth retelling. That's what
                 we set out to build — a holiday partner you can call anytime."
               </p>
@@ -68,7 +68,7 @@ export default function About() {
                 <Award className="w-7 h-7 text-brand-orange" />
                 <div>
                   <div className="font-playfair text-2xl font-bold text-slate-900 leading-none">
-                    Est. 2017
+                    Est. {BRAND.established}
                   </div>
                   <div className="text-[0.7rem] uppercase tracking-[0.18em] text-slate-600 mt-1">
                     Trusted in Burhanpur
@@ -97,9 +97,26 @@ export default function About() {
               <span className="italic text-brand-ocean">world-sized</span> heart.
             </h2>
 
-            <div className="mt-7 space-y-5 text-slate-700 text-[1.05rem] leading-relaxed">
+            {/* Quick-scan info row */}
+            <div className="mt-5 flex flex-wrap gap-3">
+              {[
+                { icon: MapPin, label: "Burhanpur, M.P." },
+                { icon: Calendar, label: `Since ${BRAND.established}` },
+                { icon: Globe2, label: "Family-run" },
+              ].map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-ocean/8 border border-brand-ocean/15 text-sm text-brand-ocean font-medium"
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {label}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-6 space-y-4 text-slate-700 text-[1.05rem] leading-relaxed">
               <p>
-                Founded in 2017 in the historic town of Burhanpur,{" "}
+                Founded in {BRAND.established} in the historic town of Burhanpur,{" "}
                 <span className="font-semibold text-slate-900">
                   Jayesh Tour Packages &amp; Travellers
                 </span>{" "}
@@ -119,24 +136,52 @@ export default function About() {
               </p>
             </div>
 
-            {/* Pillars */}
+            {/* Pillars — icon + title + subtitle cards */}
             <div className="mt-10 grid sm:grid-cols-3 gap-4">
               {[
-                { k: "Personalised", v: "Plans built for you" },
-                { k: "Trusted", v: "Verified partners only" },
-                { k: "Reachable", v: "Direct line to owner" },
+                {
+                  icon: "🎯",
+                  k: "Personalised",
+                  v: "Plans built around you, not templates",
+                },
+                {
+                  icon: "🤝",
+                  k: "Trusted",
+                  v: "Verified partners, honest pricing",
+                },
+                {
+                  icon: "📞",
+                  k: "Reachable",
+                  v: "Direct line to the owner, always",
+                },
               ].map((p) => (
                 <div
                   key={p.k}
-                  className="glass rounded-2xl p-5 hover:bg-white/85 transition-colors"
+                  className="glass rounded-2xl p-5 hover:bg-white/85 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
                 >
-                  <Quote className="w-5 h-5 text-brand-orange" />
+                  <span className="text-2xl">{p.icon}</span>
                   <div className="mt-3 font-playfair text-xl font-bold text-slate-900">
                     {p.k}
                   </div>
-                  <div className="text-sm text-slate-600 mt-1">{p.v}</div>
+                  <div className="text-sm text-slate-600 mt-1 leading-snug">
+                    {p.v}
+                  </div>
                 </div>
               ))}
+            </div>
+
+            {/* Full-service checklist */}
+            <div className="mt-8 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+              <p className="text-xs uppercase tracking-[0.2em] text-slate-500 font-semibold mb-3">
+                Everything under one roof
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-2">
+                {["✈️ Flights", "🏨 Hotels", "🛂 Visa", "🚌 Transport", "👥 Group Tours", "💍 Honeymoons"].map((item) => (
+                  <span key={item} className="text-sm text-slate-700 font-medium">
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>

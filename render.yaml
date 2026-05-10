@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hapy-journey-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: happy_journey_db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://www.happyjourney4u.co.in,https://happyjourney4u.co.in,https://frontend-hapy.vercel.app
