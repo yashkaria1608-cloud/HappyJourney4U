@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   LogOut, Image as ImageIcon, Loader2, Sparkles,
@@ -211,6 +211,13 @@ const FlyerCanvas = ({ generatedImage, flyerData, format }) => {
 // ── Main Dashboard ────────────────────────────────────────────────────────────
 const AdminDashboard = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (sessionStorage.getItem("isAuthenticated") !== "true") {
+      navigate("/admin");
+    }
+  }, [navigate]);
+
   const [activeTab, setActiveTab] = useState("generate");
   const [format, setFormat] = useState("instagram");
 
@@ -321,7 +328,10 @@ const AdminDashboard = () => {
           <div className="flex items-center gap-2 text-primary font-bold text-xl font-serif">
             <LayoutTemplate className="w-6 h-6" /><span>AI Studio</span>
           </div>
-          <button onClick={() => navigate("/admin")} className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors text-sm font-medium">
+          <button onClick={() => {
+            sessionStorage.removeItem("isAuthenticated");
+            navigate("/admin");
+          }} className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors text-sm font-medium">
             <LogOut className="w-4 h-4" /> Sign Out
           </button>
         </div>

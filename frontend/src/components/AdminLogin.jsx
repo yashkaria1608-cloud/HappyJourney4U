@@ -13,6 +13,7 @@ const AdminLogin = () => {
     e.preventDefault();
     // Simple hardcoded login for demo purposes
     if (username === "admin" && password === "Vrinda#@123") {
+      sessionStorage.setItem("isAuthenticated", "true");
       navigate("/admin/dashboard");
     } else {
       setError("Invalid username or password");
